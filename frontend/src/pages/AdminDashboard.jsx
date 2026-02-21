@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { userAPI, restaurantAPI, visioniaAPI, bookingAPI } from '../api/endpoints';
+import { buildImageUrl } from '../api/client';
 import './AdminDashboard.css';
 
 export default function AdminDashboard() {
@@ -263,10 +264,23 @@ export default function AdminDashboard() {
                   {visiinias.map(visinia => (
                     <div key={visinia.id} className="item-card">
                       <div className="item-image-container">
-                        <div className="item-image-placeholder">🍽️</div>
                         {visinia.image && visinia.image.trim() ? (
-                          <img src={`http://127.0.0.1:8000${visinia.image.startsWith('/media/') ? visinia.image : '/media/' + visinia.image}`} alt={visinia.name} className="item-image" onError={(e) => {e.target.style.display = 'none'; e.target.previousSibling.style.display = 'flex'}} onLoad={(e) => {e.target.previousSibling.style.display = 'none'}} />
-                        ) : null}
+                          <>
+                            {!loadedImages[`visinia-${visinia.id}`] && (
+                              <div className="item-image-placeholder">🍽️</div>
+                            )}
+                            <img
+                              src={buildImageUrl(visinia.image)}
+                              alt={visinia.name}
+                              className="item-image"
+                              onLoad={() => setLoadedImages(prev => ({ ...prev, [`visinia-${visinia.id}`]: true }))}
+                              onError={(e) => { console.error(`Menu image failed to load: ${e.target.src}`); setFailedImages(prev => ({ ...prev, [`visinia-${visinia.id}`]: true })); }}
+                              style={{ display: failedImages[`visinia-${visinia.id}`] ? 'none' : 'block' }}
+                            />
+                          </>
+                        ) : (
+                          <div className="item-image-placeholder">🍽️</div>
+                        )}
                       </div>
                       <h3>{visinia.name}</h3>
                       <p className="description">{visinia.description}</p>

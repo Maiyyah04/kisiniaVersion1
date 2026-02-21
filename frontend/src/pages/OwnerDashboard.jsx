@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { restaurantAPI, visioniaAPI, bookingAPI } from '../api/endpoints';
+import { buildImageUrl } from '../api/client';
 import './OwnerDashboard.css';
 
 export default function OwnerDashboard() {
@@ -231,7 +232,7 @@ export default function OwnerDashboard() {
                               <div className="item-image-placeholder">🏪</div>
                             )}
                             <img 
-                              src={`http://127.0.0.1:8000${restaurant.logo.startsWith('/media/') ? restaurant.logo : '/media/' + restaurant.logo}`} 
+                              src={buildImageUrl(restaurant.logo)} 
                               alt={restaurant.name} 
                               className="item-image" 
                               onLoad={() => setLoadedImages({...loadedImages, [`restaurant-${restaurant.id}`]: true})}
@@ -325,7 +326,7 @@ export default function OwnerDashboard() {
                     <div key={visinia.id} className="item-card">
                       <div className="item-image-container">
                         {visinia.image ? (
-                          <img src={`http://127.0.0.1:8000${visinia.image}`} alt={visinia.name} className="item-image" />
+                          <img src={buildImageUrl(visinia.image)} alt={visinia.name} className="item-image" />
                         ) : (
                           <div className="item-image-placeholder">🍽️</div>
                         )}

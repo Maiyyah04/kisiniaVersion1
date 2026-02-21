@@ -78,13 +78,6 @@ export default function Login() {
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
-
-        <div className="demo-credentials">
-          <h3>Demo Accounts:</h3>
-          <p><strong>Admin:</strong> admin / admin123</p>
-          <p><strong>Owner:</strong> owner_a / owneradmin123</p>
-          <p><strong>Customer:</strong> customer_b / customerb123</p>
-        </div>
       </div>
     </div>
   );

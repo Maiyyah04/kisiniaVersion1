@@ -47,7 +47,8 @@ class RestaurantViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         # Restaurant owners see their restaurants, customers see all active ones
-        user_profile = self.request.user.profile
+        # Ensure a UserProfile exists to avoid RelatedObjectDoesNotExist
+        user_profile, _ = UserProfile.objects.get_or_create(user=self.request.user)
         if user_profile.role == 'RESTAURANT_OWNER':
             return Restaurant.objects.filter(owner=self.request.user)
         return Restaurant.objects.filter(is_active=True)
@@ -82,7 +83,8 @@ class VisioniaViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         # Restaurant owners see their visiinias, customers see available ones
-        user_profile = self.request.user.profile
+        # Ensure a UserProfile exists to avoid RelatedObjectDoesNotExist
+        user_profile, _ = UserProfile.objects.get_or_create(user=self.request.user)
         if user_profile.role == 'RESTAURANT_OWNER':
             return Visinia.objects.filter(restaurant__owner=self.request.user)
         return Visinia.objects.filter(is_available=True)
@@ -120,7 +122,8 @@ class BookingViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        user_profile = self.request.user.profile
+        # Ensure a UserProfile exists to avoid RelatedObjectDoesNotExist
+        user_profile, _ = UserProfile.objects.get_or_create(user=self.request.user)
         if user_profile.role == 'ADMIN':
             return Booking.objects.all()
         elif user_profile.role == 'RESTAURANT_OWNER':

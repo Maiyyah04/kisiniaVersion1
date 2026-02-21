@@ -1,20 +1,38 @@
 import axios from 'axios';
 
-const BASE_URL = 'http://127.0.0.1:8000/api';
+const API_HOST = 'http://127.0.0.1:8000';
+const BASE_URL = API_HOST + '/api';
+
+// Build absolute image URL from serializer path or full URL
+export function buildImageUrl(path) {
+  if (!path) return null;
+  // already an absolute URL
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  // path already starts with /media/
+  if (path.startsWith('/')) return `${API_HOST}${path}`;
+  // otherwise assume it's a relative media path
+  return `${API_HOST}/media/${path}`;
+}
 
 const apiClient = axios.create({
   baseURL: BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
 });
 
-// Add token to requests
+// Add token to requests and handle FormData
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  
+  // For FormData (file uploads), don't set Content-Type; let axios handle it
+  if (config.data instanceof FormData) {
+    delete config.headers['Content-Type'];
+  } else if (!config.headers['Content-Type']) {
+    // For JSON requests, explicitly set Content-Type
+    config.headers['Content-Type'] = 'application/json';
+  }
+  
   return config;
 });
 
