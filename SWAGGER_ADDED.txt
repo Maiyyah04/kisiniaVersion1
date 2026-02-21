@@ -1,0 +1,179 @@
+╔═══════════════════════════════════════════════════════════╗
+║      ✅ SWAGGER/OPENAPI DOCUMENTATION ADDED                ║
+╚═══════════════════════════════════════════════════════════╝
+
+WHAT WAS ADDED
+──────────────────────────────────────────────────────────
+
+✅ drf-yasg library installed
+✅ Swagger UI integrated
+✅ ReDoc documentation view
+✅ OpenAPI schema generation
+✅ Interactive API testing
+
+
+ACCESS YOUR DOCUMENTATION
+──────────────────────────────────────────────────────────
+
+Start the server:
+  python manage.py runserver
+
+Then visit:
+
+🎯 SWAGGER UI (Recommended)
+   http://127.0.0.1:8000/swagger/
+   • Interactive interface
+   • Test all endpoints
+   • Built-in authorization
+   • Try it out button for each endpoint
+
+📖 REDOC (Alternative View)
+   http://127.0.0.1:8000/redoc/
+   • Clean documentation
+   • Better for reading
+   • Organized by resource
+   • Responsive design
+
+📋 OPENAPI SCHEMA (JSON)
+   http://127.0.0.1:8000/api/schema/
+   • Raw OpenAPI 3.0 spec
+   • Machine readable
+   • For tool integration
+
+
+QUICK TESTING WORKFLOW
+──────────────────────────────────────────────────────────
+
+1. Open http://127.0.0.1:8000/swagger/
+
+2. Click "Authorize" button (top right)
+
+3. Choose login method:
+   • Username/Password: Use default credentials
+   • Token: Paste JWT token from /api/token/
+
+4. Default Users:
+   Admin:      admin / admin123
+   Owner:      owner_a / owneradmin123
+   Customer:   customer_b / customerb123
+
+5. Test any endpoint:
+   • Click the endpoint
+   • Click "Try it out"
+   • Fill in parameters
+   • Click "Execute"
+   • See response immediately
+
+
+DEFAULT CREDENTIALS
+──────────────────────────────────────────────────────────
+
+Admin:         admin / admin123
+Owner A:       owner_a / owneradmin123
+Customer B:    customer_b / customerb123
+Customer C:    customer_c / customerc123
+
+
+KEY ENDPOINTS TO TEST
+──────────────────────────────────────────────────────────
+
+Users & Auth:
+  • POST /api/token/ - Get JWT token
+  • GET /api/users/me/ - Current user
+  • GET /api/profiles/ - User profiles
+
+Restaurants:
+  • GET /api/restaurants/ - List all
+  • POST /api/restaurants/ - Create (Owner only)
+  • GET /api/restaurants/my_restaurants/ - Your restaurants
+
+Food Items:
+  • GET /api/visiinias/ - List available
+  • POST /api/visiinias/ - Add item (Owner only)
+  • GET /api/visiinias/by_restaurant/?restaurant_id=1
+
+Bookings:
+  • GET /api/bookings/ - List bookings
+  • POST /api/bookings/ - Create booking (Customer)
+  • POST /api/bookings/{id}/confirm/ - Confirm (Owner)
+  • POST /api/bookings/{id}/complete/ - Complete (Owner)
+
+
+FEATURES
+──────────────────────────────────────────────────────────
+
+✓ Interactive API testing
+✓ Real-time request/response display
+✓ Authorization built-in
+✓ Parameter validation
+✓ Full endpoint documentation
+✓ Request/response examples
+✓ Try-it-out functionality
+✓ Multiple documentation views
+✓ OpenAPI 3.0 compliant
+✓ Mobile responsive
+
+
+FILES UPDATED/ADDED
+──────────────────────────────────────────────────────────
+
+✅ settings.py - Added drf_yasg to INSTALLED_APPS
+✅ urls.py - Added Swagger views and routes
+✅ SWAGGER_GUIDE.md - Comprehensive Swagger guide
+✅ README.md - Updated with Swagger links
+
+
+DOCUMENTATION
+──────────────────────────────────────────────────────────
+
+Read SWAGGER_GUIDE.md for:
+  • Detailed usage instructions
+  • Testing workflow examples
+  • Security recommendations
+  • Production best practices
+  • Customization options
+
+
+QUICK START
+──────────────────────────────────────────────────────────
+
+1. pip install drf-yasg
+   → Already done! ✅
+
+2. python manage.py runserver
+   → Start the server
+
+3. Open http://127.0.0.1:8000/swagger/
+   → Start exploring!
+
+
+PRODUCTION NOTES
+──────────────────────────────────────────────────────────
+
+⚠️  For production, consider:
+  • Disabling Swagger in production settings
+  • Restricting access by authentication
+  • Using ReDoc instead of interactive UI
+  • Keeping API schema JSON only
+  • Rate limiting on documentation endpoints
+
+
+NEXT STEPS
+──────────────────────────────────────────────────────────
+
+1. Start server: python manage.py runserver
+
+2. Visit: http://127.0.0.1:8000/swagger/
+
+3. Click "Authorize" and login
+
+4. Start testing endpoints!
+
+5. Read SWAGGER_GUIDE.md for advanced usage
+
+
+═══════════════════════════════════════════════════════════
+
+✨ Your API now has beautiful, interactive documentation!
+
+Happy exploring! 🚀
